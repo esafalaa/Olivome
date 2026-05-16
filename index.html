@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Serif+4:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Source Serif 4', Georgia, serif; background: #f7f9f4; color: #1a2e1a; }
+
+  .hero {
+    background: linear-gradient(160deg, #1a3d1a 0%, #2d5a27 40%, #3d7a34 70%, #4a9240 100%);
+    padding: 3.5rem 2rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 20%;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.03);
+  }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    color: #a8d5a0;
+    font-family: 'Source Serif 4', serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    border: 1px solid rgba(168,213,160,0.3);
+    margin-bottom: 1.2rem;
+  }
+  .logo-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 1rem;
+  }
+  .olive-icon {
+    width: 52px; height: 52px;
+    background: rgba(255,255,255,0.12);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    border: 2px solid rgba(255,255,255,0.2);
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+  }
+  .hero h1 span { color: #8ecf7e; }
+  .hero-sub {
+    font-size: 1rem;
+    color: rgba(255,255,255,0.75);
+    margin: 0.8rem 0 1.5rem;
+    line-height: 1.6;
+    font-style: italic;
+    max-width: 480px;
+  }
+  .team-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 0.5rem;
+  }
+  .team-pill {
+    background: rgba(255,255,255,0.1);
+    color: rgba(255,255,255,0.88);
+    font-size: 12px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.15);
+    font-family: 'Source Serif 4', serif;
+  }
+  .supervisors {
+    margin-top: 1.2rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    font-size: 11.5px;
+    color: rgba(255,255,255,0.6);
+    font-style: italic;
+  }
+  .supervisors strong { color: rgba(255,255,255,0.85); font-style: normal; }
+
+  nav {
+    background: #fff;
+    border-bottom: 1px solid #d4e8cc;
+    padding: 0 2rem;
+    display: flex;
+    gap: 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    overflow-x: auto;
+  }
+  nav a {
+    color: #4a7a3a;
+    text-decoration: none;
+    font-size: 12.5px;
+    font-family: 'Source Serif 4', serif;
+    letter-spacing: 0.5px;
+    padding: 14px 16px;
+    border-bottom: 2.5px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  nav a:hover, nav a.active { color: #2d5a27; border-bottom-color: #3d7a34; }
+
+  .content { max-width: 780px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+
+  section { margin-bottom: 3rem; }
+  .section-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1.2rem;
+  }
+  .section-dot {
+    width: 10px; height: 10px;
+    background: #4a9240;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .section-label h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #1a3d1a;
+  }
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, #c8e4bf, transparent);
+    margin-bottom: 1.5rem;
+  }
+
+  .abstract-card {
+    background: #fff;
+    border: 1px solid #d4e8cc;
+    border-left: 4px solid #4a9240;
+    border-radius: 0 12px 12px 0;
+    padding: 1.5rem 1.8rem;
+  }
+  .abstract-card p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #2a3d2a;
+    margin-bottom: 0.9rem;
+  }
+  .abstract-card p:last-child { margin-bottom: 0; }
+  .keywords {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 1.2rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e0f0d8;
+  }
+  .kw {
+    background: #eaf4e4;
+    color: #3a6a2a;
+    font-size: 11.5px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    border: 1px solid #c5e0b8;
+  }
+
+  .process-flow {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 8px;
+    margin-bottom: 2rem;
+  }
+  .process-step {
+    background: #fff;
+    border: 1px solid #d4e8cc;
+    border-radius: 10px;
+    padding: 1rem 0.8rem;
+    text-align: center;
+    position: relative;
+  }
+  .process-step .step-num {
+    width: 24px; height: 24px;
+    background: #3d7a34;
+    color: #fff;
+    border-radius: 50%;
+    font-size: 11px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 0.6rem;
+    font-family: 'Source Serif 4', serif;
+    font-weight: 400;
+  }
+  .process-step h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #2d5a27;
+    margin-bottom: 4px;
+  }
+  .process-step p {
+    font-size: 11px;
+    color: #5a7a5a;
+    line-height: 1.5;
+  }
+
+  .methods-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .method-card {
+    background: #fff;
+    border: 1px solid #d4e8cc;
+    border-radius: 12px;
+    padding: 1.2rem 1.3rem;
+  }
+  .method-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #2d5a27;
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .method-icon {
+    width: 28px; height: 28px;
+    background: #eaf4e4;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+  .method-card p, .method-card li {
+    font-size: 13px;
+    color: #3a5a3a;
+    line-height: 1.6;
+  }
+  .method-card ul { padding-left: 1rem; }
+  .method-card li { margin-bottom: 3px; }
+
+  .strains-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 1rem;
+  }
+  .strain-pill {
+    background: #fff;
+    border: 1px solid #d4e8cc;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 12px;
+    color: #2d5a27;
+    font-style: italic;
+    text-align: center;
+  }
+  .strain-pill.fusant {
+    background: #eaf4e4;
+    border-color: #b0d9a0;
+    font-style: normal;
+    font-weight: 600;
+    color: #1a4d1a;
+  }
+
+  .results-tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 1.2rem;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    background: #fff;
+    border: 1px solid #c5e0b8;
+    color: #4a7a3a;
+    font-size: 12.5px;
+    padding: 7px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: 'Source Serif 4', serif;
+    transition: all 0.2s;
+  }
+  .tab-btn.active {
+    background: #3d7a34;
+    color: #fff;
+    border-color: #3d7a34;
+  }
+
+  .chart-wrap {
+    background: #fff;
+    border: 1px solid #d4e8cc;
+    border-radius: 12px;
+    padding: 1.5rem;
+  }
+  .chart-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 13.5px;
+    color: #2d5a27;
+    margin-bottom: 1.2rem;
+    font-weight: 600;
+  }
+  .bar-group { display: flex; flex-direction: column; gap: 10px; }
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .bar-label {
+    font-size: 12px;
+    color: #3a5a3a;
+    font-style: italic;
+    width: 85px;
+    flex-shrink: 0;
+    text-align: right;
+  }
+  .bar-track {
+    flex: 1;
+    background: #eaf4e4;
+    border-radius: 20px;
+    height: 20px;
+    overflow: hidden;
+    position: relative;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    padding-left: 8px;
+    font-size: 11px;
+    color: #fff;
+    font-weight: 500;
+    transition: width 1s ease;
+    font-family: 'Source Serif 4', serif;
+  }
+  .bar-val {
+    font-size: 12px;
+    color: #3a5a3a;
+    width: 50px;
+    flex-shrink: 0;
+    font-weight: 500;
+  }
+  .legend-row {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 1rem;
+    font-size: 11.5px;
+    color: #5a7a5a;
+  }
+  .legend-dot {
+    display: inline-block;
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    margin-right: 5px;
+  }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 1.2rem;
+  }
+  .stat-card {
+    background: #fff;
+    border: 1px solid #d4e8cc;
+    border-radius: 10px;
+    padding: 1rem;
+    text-align: center;
+  }
+  .stat-card .stat-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: #3d7a34;
+    line-height: 1.1;
+  }
+  .stat-card .stat-lbl {
+    font-size: 11px;
+    color: #6a8a6a;
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+
+  .crop-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .crop-card {
+    background: #fff;
+    border: 1px solid #d4e8cc;
+    border-radius: 12px;
+    padding: 1.1rem;
+    text-align: center;
+  }
+  .crop-emoji { font-size: 2rem; margin-bottom: 0.5rem; }
+  .crop-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #2d5a27;
+    margin-bottom: 6px;
+  }
+  .crop-card .best {
+    background: #eaf4e4;
+    border: 1px solid #b0d9a0;
+    border-radius: 8px;
+    padding: 6px 8px;
+    font-size: 11.5px;
+    color: #2a5a2a;
+    font-style: italic;
+    margin-bottom: 5px;
+  }
+  .crop-card .best strong { font-style: normal; color: #1a4d1a; }
+  .crop-card p {
+    font-size: 11px;
+    color: #6a8a6a;
+    line-height: 1.5;
+  }
+
+  .anova-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #d4e8cc;
+  }
+  .anova-table th {
+    background: #3d7a34;
+    color: #fff;
+    padding: 9px 14px;
+    text-align: left;
+    font-family: 'Source Serif 4', serif;
+    font-weight: 400;
+    font-size: 12px;
+  }
+  .anova-table td {
+    padding: 8px 14px;
+    border-bottom: 1px solid #e8f4e0;
+    color: #2a3d2a;
+  }
+  .anova-table tr:last-child td { border-bottom: none; }
+  .anova-table tr:nth-child(even) td { background: #f5faf2; }
+  .sig { color: #2d7a1a; font-weight: 500; }
+
+  .conclusion-card {
+    background: linear-gradient(135deg, #1a3d1a 0%, #2d5a27 100%);
+    border-radius: 14px;
+    padding: 2rem;
+    color: #fff;
+  }
+  .conclusion-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: #8ecf7e;
+    margin-bottom: 1.2rem;
+    font-weight: 600;
+  }
+  .conclusion-points { display: flex; flex-direction: column; gap: 10px; }
+  .conc-point {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .conc-bullet {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    background: rgba(142,207,126,0.25);
+    border: 1px solid rgba(142,207,126,0.4);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .conc-bullet::after {
+    content: '';
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #8ecf7e;
+  }
+  .conc-point p {
+    font-size: 13.5px;
+    color: rgba(255,255,255,0.88);
+    line-height: 1.6;
+  }
+
+  .rapd-section {
+    background: #fff;
+    border: 1px solid #d4e8cc;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-top: 1rem;
+  }
+  .clade-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 1rem;
+  }
+  .clade-card {
+    border: 1px solid #c5e0b8;
+    border-radius: 8px;
+    padding: 1rem;
+    background: #f5faf2;
+  }
+  .clade-card h5 {
+    font-family: 'Playfair Display', serif;
+    font-size: 13px;
+    color: #2d5a27;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .clade-strains {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .clade-tag {
+    background: #fff;
+    border: 1px solid #b0d9a0;
+    border-radius: 6px;
+    padding: 3px 9px;
+    font-size: 11.5px;
+    color: #2a5a2a;
+    font-style: italic;
+  }
+  .footer {
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 12px;
+    color: #7a9a7a;
+    border-top: 1px solid #d4e8cc;
+    background: #fff;
+    font-style: italic;
+  }
+</style>
+
+<div class="hero">
+  <div class="hero-tag">Alexandria University · Faculty of Agriculture · 2024/2025</div>
+  <div class="logo-row">
+    <div class="olive-icon">🫒</div>
+    <div>
+      <div style="font-family:'Playfair Display',serif;font-size:1rem;color:rgba(255,255,255,0.6);font-weight:400;letter-spacing:2px;text-transform:uppercase;font-size:11px;">Project Portfolio</div>
+      <h1><span>Olivome</span></h1>
+    </div>
+  </div>
+  <h1 style="margin-top:0.2rem;">Olive Mill Waste<br>Bioremediation</h1>
+  <p class="hero-sub">Transforming agro-industrial waste into sustainable biofertilizers through fungal biotechnology and solid-state fermentation.</p>
+  <div class="team-row">
+    <span class="team-pill">Abdelfattah Hassan Abdelfattah</span>
+    <span class="team-pill">Esaf Alaa Fathy Masoud</span>
+    <span class="team-pill">Mohamed Ali Mohammed Elsayed</span>
+  </div>
+  <div class="supervisors">
+    Under supervision of <strong>Prof. Dr. Mohamed Mohamed Abd-El-Fatah Yacout</strong> &amp; <strong>Dr. Mai Elsayed Metwally</strong>
+  </div>
+</div>
+
+<nav>
+  <a href="#abstract" class="active">Abstract</a>
+  <a href="#methods">Methods</a>
+  <a href="#results">Results</a>
+  <a href="#molecular">Molecular</a>
+  <a href="#crops">Crops</a>
+  <a href="#conclusion">Conclusion</a>
+</nav>
+
+<div class="content">
+
+  <section id="abstract">
+    <div class="section-label"><div class="section-dot"></div><h2>Abstract</h2></div>
+    <div class="divider"></div>
+    <div class="abstract-card">
+      <p>The olive oil industry generates significant byproducts, including olive mill pomace (OMP), which contains lignocellulosic biomass, polyphenols, and organic acids that pose serious environmental risks when improperly disposed of.</p>
+      <p>This study investigates the use of OMP as a substrate for solid-state fermentation (SSF) with <em>Aspergillus</em> spp. to enhance nutrient availability, degrade phytotoxic compounds, and produce a stable biofertilizer. The fermentation hydrolysate was analyzed for cellulase activity, as lignocellulose-degrading enzymes play a crucial role in breaking down OMP's fibrous structure and facilitating nutrient release.</p>
+      <p>By optimizing SSF conditions and enzyme production, this research contributes to sustainable olive waste management while offering an eco-friendly alternative to synthetic fertilizers within a circular bioeconomy framework.</p>
+      <div class="keywords">
+        <span class="kw">Bio-recycling</span>
+        <span class="kw">Olive Mill Waste</span>
+        <span class="kw">Aspergillus</span>
+        <span class="kw">Phenol Degradation</span>
+        <span class="kw">Solid-State Fermentation</span>
+        <span class="kw">Sustainable Agriculture</span>
+        <span class="kw">Circular Bioeconomy</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="methods">
+    <div class="section-label"><div class="section-dot"></div><h2>Materials &amp; Methods</h2></div>
+    <div class="divider"></div>
+
+    <div class="process-flow">
+      <div class="process-step"><div class="step-num">1</div><h4>Collect OMP</h4><p>Crude olive pomace from north coast mills, 2024–25 season</p></div>
+      <div class="process-step"><div class="step-num">2</div><h4>Prepare Strains</h4><p>6 Aspergillus spp. + 3 protoplast fusants cultured on PDA at 30°C</p></div>
+      <div class="process-step"><div class="step-num">3</div><h4>SSF Setup</h4><p>250ml flasks, 5g substrate, 75% moisture, C:N = 15</p></div>
+      <div class="process-step"><div class="step-num">4</div><h4>Incubate</h4><p>10 days at 30°C; samples at days 4, 7, 10</p></div>
+      <div class="process-step"><div class="step-num">5</div><h4>Extract</h4><p>Orbital agitation in distilled water, centrifuge at 10,000 rpm</p></div>
+      <div class="process-step"><div class="step-num">6</div><h4>Assay</h4><p>DNS method for cellulase; RAPD-PCR for molecular typing</p></div>
+    </div>
+
+    <div class="methods-grid">
+      <div class="method-card">
+        <h4><div class="method-icon">🧫</div>Fungal Strains</h4>
+        <p style="margin-bottom:8px;">Six parental <em>Aspergillus</em> species from RCMB, Al-Azhar University:</p>
+        <div class="strains-grid">
+          <div class="strain-pill"><em>A. flavus</em></div>
+          <div class="strain-pill"><em>A. nidulans</em></div>
+          <div class="strain-pill"><em>A. oryzae</em></div>
+          <div class="strain-pill"><em>A. tamarii</em></div>
+          <div class="strain-pill"><em>A. terreus</em></div>
+          <div class="strain-pill"><em>A. tubingensis</em></div>
+          <div class="strain-pill fusant">PFFT</div>
+          <div class="strain-pill fusant">PFNT</div>
+          <div class="strain-pill fusant">PFOT</div>
+        </div>
+      </div>
+      <div class="method-card">
+        <h4><div class="method-icon">⚗️</div>Cellulase Assay (DNS)</h4>
+        <ul>
+          <li>0.5ml of 1% CMC in citrate buffer (pH 4.8)</li>
+          <li>+ 0.5ml enzyme supernatant per culture</li>
+          <li>Incubated 30 min at 50°C</li>
+          <li>Terminated with 3ml dinitrosalicylic acid</li>
+          <li>Boiled 5 min; OD measured at 540nm</li>
+          <li>Glucose standard curve: R² = 0.9992</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="results">
+    <div class="section-label"><div class="section-dot"></div><h2>Results — Cellulase Production</h2></div>
+    <div class="divider"></div>
+
+    <div class="stat-grid">
+      <div class="stat-card"><div class="stat-val">7.03</div><div class="stat-lbl">Highest activity (U/ml)<br><em>A. flavus</em>, day 10</div></div>
+      <div class="stat-card"><div class="stat-val">12</div><div class="stat-lbl">Cultures tested<br>including fusants &amp; co-cultures</div></div>
+      <div class="stat-card"><div class="stat-val">&lt;0.001</div><div class="stat-lbl">p-value for Day effect<br>(ANOVA, F = 69.39)</div></div>
+    </div>
+
+    <div class="chart-wrap">
+      <div class="chart-title">Cellulase activity (U/ml) at day 10 — ranked by performance</div>
+      <div class="legend-row">
+        <span><span class="legend-dot" style="background:#3d7a34;"></span>Top performer</span>
+        <span><span class="legend-dot" style="background:#7ab86a;"></span>Mid-range</span>
+        <span><span class="legend-dot" style="background:#b0d9a0;"></span>Lower yield</span>
+      </div>
+      <div class="bar-group">
+        <div class="bar-row"><span class="bar-label"><em>A. flavus</em></span><div class="bar-track"><div class="bar-fill" style="width:89%;background:#3d7a34;">7.03</div></div><span class="bar-val">7.03 U/ml</span></div>
+        <div class="bar-row"><span class="bar-label">Co-FT</span><div class="bar-track"><div class="bar-fill" style="width:82%;background:#3d7a34;">6.47</div></div><span class="bar-val">6.47 U/ml</span></div>
+        <div class="bar-row"><span class="bar-label">PFFT</span><div class="bar-track"><div class="bar-fill" style="width:78%;background:#3d7a34;">6.19</div></div><span class="bar-val">6.19 U/ml</span></div>
+        <div class="bar-row"><span class="bar-label"><em>A. terreus</em></span><div class="bar-track"><div class="bar-fill" style="width:64%;background:#7ab86a;">5.07</div></div><span class="bar-val">5.07 U/ml</span></div>
+        <div class="bar-row"><span class="bar-label"><em>A. nidulans</em></span><div class="bar-track"><div class="bar-fill" style="width:68%;background:#7ab86a;">5.35</div></div><span class="bar-val">5.35 U/ml</span></div>
+        <div class="bar-row"><span class="bar-label"><em>A. tubingensis</em></span><div class="bar-track"><div class="bar-fill" style="width:60%;background:#7ab86a;">4.79</div></div><span class="bar-val">4.79 U/ml</span></div>
+        <div class="bar-row"><span class="bar-label"><em>A. tamarii</em></span><div class="bar-track"><div class="bar-fill" style="width:57%;background:#b0d9a0;"></div></div><span class="bar-val">4.51 U/ml</span></div>
+        <div class="bar-row"><span class="bar-label"><em>A. oryzae</em></span><div class="bar-track"><div class="bar-fill" style="width:46%;background:#b0d9a0;"></div></div><span class="bar-val">3.67 U/ml</span></div>
+        <div class="bar-row"><span class="bar-label">Co-OT</span><div class="bar-track"><div class="bar-fill" style="width:39%;background:#b0d9a0;"></div></div><span class="bar-val">3.11 U/ml</span></div>
+      </div>
+    </div>
+
+    <div style="margin-top:1.2rem;">
+      <div class="chart-title" style="margin-bottom:0.8rem;font-family:'Playfair Display',serif;font-size:13.5px;color:#2d5a27;">Two-way ANOVA Summary</div>
+      <table class="anova-table">
+        <thead><tr><th>Source</th><th>SS</th><th>df</th><th>MS</th><th>F</th><th>p-value</th></tr></thead>
+        <tbody>
+          <tr><td>Culture</td><td>15.2</td><td>11</td><td>1.38</td><td>4.18</td><td class="sig">&lt;0.01 ✓</td></tr>
+          <tr><td>Day</td><td>45.8</td><td>2</td><td>22.9</td><td>69.39</td><td class="sig">&lt;0.001 ✓</td></tr>
+          <tr><td>Culture × Day</td><td>8.3</td><td>22</td><td>0.38</td><td>1.15</td><td>0.35 (ns)</td></tr>
+          <tr><td>Error</td><td>7.8</td><td>24</td><td>0.33</td><td>—</td><td>—</td></tr>
+          <tr><td><strong>Total</strong></td><td>77.1</td><td>35</td><td>—</td><td>—</td><td>—</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="molecular">
+    <div class="section-label"><div class="section-dot"></div><h2>Molecular Typing — RAPD-PCR</h2></div>
+    <div class="divider"></div>
+    <div class="rapd-section">
+      <p style="font-size:14px;color:#3a5a3a;line-height:1.7;margin-bottom:1rem;">RAPD fingerprint analysis using primers <strong>OPA-02</strong> (TGCCGAGCTG) and <strong>OPC-02</strong> (GTGAGGCGTC) revealed polymorphic bands ranging from <strong>200 bp to 6,000 bp</strong>. Fusants exhibited both parental and unique bands, confirming their recombinant hybrid nature.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:1.2rem;">
+        <div style="background:#eaf4e4;border-radius:8px;padding:0.9rem;text-align:center;">
+          <div style="font-family:'Playfair Display',serif;font-size:1.3rem;color:#3d7a34;font-weight:700;">9</div>
+          <div style="font-size:11px;color:#5a7a5a;">Strains typed</div>
+        </div>
+        <div style="background:#eaf4e4;border-radius:8px;padding:0.9rem;text-align:center;">
+          <div style="font-family:'Playfair Display',serif;font-size:1.3rem;color:#3d7a34;font-weight:700;">2</div>
+          <div style="font-size:11px;color:#5a7a5a;">RAPD primers</div>
+        </div>
+        <div style="background:#eaf4e4;border-radius:8px;padding:0.9rem;text-align:center;">
+          <div style="font-family:'Playfair Display',serif;font-size:1.3rem;color:#3d7a34;font-weight:700;">2</div>
+          <div style="font-size:11px;color:#5a7a5a;">Major clades (UPGMA)</div>
+        </div>
+      </div>
+      <div class="clade-grid">
+        <div class="clade-card">
+          <h5>🌿 Clade I — High performers</h5>
+          <div class="clade-strains">
+            <span class="clade-tag"><em>A. flavus</em></span>
+            <span class="clade-tag"><em>A. oryzae</em></span>
+            <span class="clade-tag">PFFT</span>
+            <span class="clade-tag">PFOT</span>
+          </div>
+          <p style="font-size:11px;color:#6a8a6a;margin-top:8px;">Fusants cluster with their dominant parental strains</p>
+        </div>
+        <div class="clade-card">
+          <h5>🌱 Clade II — Distinct group</h5>
+          <div class="clade-strains">
+            <span class="clade-tag"><em>A. nidulans</em></span>
+            <span class="clade-tag"><em>A. tamarii</em></span>
+            <span class="clade-tag"><em>A. tubingensis</em></span>
+            <span class="clade-tag">PFNT</span>
+          </div>
+          <p style="font-size:11px;color:#6a8a6a;margin-top:8px;">Three parental strains grouped with their fusant</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="crops">
+    <div class="section-label"><div class="section-dot"></div><h2>Biofertilizer Application — Three Crops</h2></div>
+    <div class="divider"></div>
+    <p style="font-size:14px;color:#3a5a3a;line-height:1.7;margin-bottom:1.2rem;">Fermentation extracts were applied as liquid biofertilizer via foliar spraying to seeds cultivated in peat moss over 10 days. Germination rates and early growth parameters were monitored.</p>
+    <div class="crop-cards">
+      <div class="crop-card">
+        <div class="crop-emoji">🌾</div>
+        <h4>Wheat</h4>
+        <div class="best">Best: <strong><em>A. nidulans</em></strong></div>
+        <p>Tested with Nid, Tam, Co-NT &amp; PFNT. Single-strain Nid showed superior shoot &amp; root growth. Tam gave moderate improvement.</p>
+      </div>
+      <div class="crop-card">
+        <div class="crop-emoji">🫘</div>
+        <h4>Faba Bean</h4>
+        <div class="best">Best: <strong><em>A. oryzae</em></strong></div>
+        <p>Tested with Ory, Tub, Co-OT &amp; PFOT. Ory yielded highest germination &amp; nutrient uptake. Tub gave intermediate results.</p>
+      </div>
+      <div class="crop-card">
+        <div class="crop-emoji">🌽</div>
+        <h4>Maize</h4>
+        <div class="best">Best: <strong><em>A. flavus</em></strong></div>
+        <p>Tested with Flv, Ter, Co-FT &amp; PFFT. Flv produced superior biomass. Co-culture showed moderate improvement.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="conclusion">
+    <div class="section-label"><div class="section-dot"></div><h2>Overall Conclusion</h2></div>
+    <div class="divider"></div>
+    <div class="conclusion-card">
+      <h3>Key Findings</h3>
+      <div class="conclusion-points">
+        <div class="conc-point"><div class="conc-bullet"></div><p><em>Aspergillus flavus</em> and its fusant PFFT exhibited the highest cellulase activity (7.03 U/ml on day 10), making them prime candidates for industrial-scale enzyme production from olive mill waste.</p></div>
+        <div class="conc-point"><div class="conc-bullet"></div><p>Two-way ANOVA confirmed highly significant effects of both culture identity (p &lt; 0.01) and incubation time (p &lt; 0.001), with stable performance rankings across harvest days — simplifying industrial scaling decisions.</p></div>
+        <div class="conc-point"><div class="conc-bullet"></div><p>RAPD-PCR molecular fingerprinting successfully confirmed the hybrid recombinant nature of all three protoplast fusants and revealed two distinct phylogenetic clades among the tested strains.</p></div>
+        <div class="conc-point"><div class="conc-bullet"></div><p>Crop-specific biofertilizer application showed that single-strain treatments outperformed co-cultures: <em>A. nidulans</em> for wheat, <em>A. oryzae</em> for faba bean, and <em>A. flavus</em> for maize.</p></div>
+        <div class="conc-point"><div class="conc-bullet"></div><p>This work demonstrates a dual-utility biorefinery approach — simultaneous detoxification of hazardous olive mill waste and production of value-added agricultural biofertilizers — supporting the circular bioeconomy model.</p></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="footer">
+  Olivome Graduation Project · Genetics Department, Faculty of Agriculture, Alexandria University · 2024/2025
+</div>
+
+<script>
+  const links = document.querySelectorAll('nav a');
+  const sections = document.querySelectorAll('section');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 80) current = s.id;
+    });
+    links.forEach(l => {
+      l.classList.toggle('active', l.getAttribute('href') === '#' + current);
+    });
+  });
+</script>
